@@ -2,10 +2,18 @@
 <html lang="en">
 
 <head>
-    <meta name="google-site-verification" content="i9PCYNC5IYaozcEUPU3M_l3c0xPmzDi9Ely6djdJ73E" />
     <meta charset="UTF-8">
+    <meta name="google-site-verification" content="i9PCYNC5IYaozcEUPU3M_l3c0xPmzDi9Ely6djdJ73E">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hongfei(Faye) Zhang - Personal Homepage</title>
+    <title>Hongfei (Faye) Zhang | Research Homepage</title>
+    <meta name="description" content="Hongfei (Faye) Zhang is a research assistant at HKUST working on computer vision, machine learning, generative models, and 3D understanding.">
+    <link rel="canonical" href="https://soyouthinkyoucantell.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://soyouthinkyoucantell.github.io/">
+    <meta property="og:title" content="Hongfei (Faye) Zhang | Research Homepage">
+    <meta property="og:description" content="Research in computer vision, machine learning, generative models, and 3D understanding.">
+    <meta property="og:image" content="https://soyouthinkyoucantell.github.io/assets/selfie.jpg">
+    <meta property="og:image:alt" content="Portrait of Hongfei (Faye) Zhang">
     <link rel="icon" href="assets/page_icon.png" type="image/png">
 
     <style>
@@ -25,7 +33,12 @@
         }
 
         a:hover {
-            text-decoration: underline;
+            color: #123d8d;
+        }
+
+        :focus-visible {
+            outline: 2px solid #1a0dab;
+            outline-offset: 3px;
         }
 
         /* 头部：包含简介与照片 */
@@ -33,6 +46,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 1.5rem;
             margin-bottom: 2.5rem;
             border-bottom: 1px solid #ddd;
             padding-bottom: 2rem;
@@ -63,13 +77,19 @@
             border-radius: 6px;
         }
 
+        .links,
+        .pub-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem 0.75rem;
+        }
+
         .links {
             margin-top: 1rem;
             font-weight: 500;
         }
 
         .links a {
-            margin-right: 12px;
             color: #333;
         }
 
@@ -80,6 +100,7 @@
         .profile-img {
             width: 160px;
             height: 160px;
+            flex-shrink: 0;
             border-radius: 50%;
             object-fit: cover;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
@@ -97,8 +118,6 @@
 
         /* 新闻板块 */
         .news-box {
-            height: 110px;
-            overflow-y: auto;
             border: 1px solid #eee;
             padding: 1rem;
             background-color: #fff;
@@ -113,25 +132,37 @@
         }
 
         .news-list li {
-            margin-bottom: 0.6rem;
+            display: grid;
+            grid-template-columns: 7rem minmax(0, 1fr);
+            gap: 0.5rem;
+        }
+
+        .news-list li + li {
+            margin-top: 0.6rem;
         }
 
         .news-date {
             font-weight: 600;
-            margin-right: 0;
             color: #555;
-            display: inline-block;
-            width: 90px;
         }
 
-        .month {
-            display: inline-block;
-            width: 30px;
+        .news-archive {
+            margin-top: 0.75rem;
+        }
+
+        .news-archive summary {
+            cursor: pointer;
+        }
+
+        .news-archive .news-list {
+            margin-top: 0.6rem;
         }
 
         /* 论文板块 */
         .pub-item {
             display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
             background: #fff;
             padding: 1rem;
             margin-bottom: 1rem;
@@ -145,13 +176,19 @@
         }
 
         .pub-img {
-            width: 160px;
-            height: 100px;
+            width: 196px;
+            height: auto;
+            aspect-ratio: 16/9;
             background-color: #f4f4f4;
-            margin-right: 1.5rem;
             border-radius: 4px;
-            object-fit: cover;
+            object-fit: fill;
             flex-shrink: 0;
+            align-self: flex-start;
+        }
+
+        .pub-info {
+            min-width: 0;
+            overflow-wrap: anywhere;
         }
 
         .pub-info h3 {
@@ -166,11 +203,6 @@
             font-size: 0.95rem;
         }
 
-        .pub-authors a,
-        .pub-authors a:hover {
-            text-decoration: none;
-        }
-
         .pub-authors strong {
             color: #000;
             font-weight: 700;
@@ -179,20 +211,19 @@
         .pub-venue {
             margin: 0 0 0.5rem 0;
             font-style: italic;
-            color: #666;
+            color: #334155;
             font-size: 0.95rem;
         }
 
         .pub-links a {
             display: inline-block;
-            margin-right: 0.5rem;
-            padding: 0.2rem 0.6rem;
+            padding: 0.3rem 0.65rem;
             font-size: 0.85rem;
             color: #0066cc;
             border: 1px solid #0066cc;
             border-radius: 4px;
             text-decoration: none;
-            transition: all 0.2s;
+            transition: background-color 0.2s, color 0.2s;
         }
 
         .pub-links a:hover {
@@ -200,34 +231,37 @@
             color: #fff;
         }
 
-        /* 教育板块 */
-        .edu-item {
-            margin-bottom: 1rem;
+        .pub-spotlight {
+            color: #a62222;
         }
 
-        .edu-item h3 {
-            margin: 0;
-            font-size: 1.1rem;
+        .visitor-map {
+            max-width: 250px;
+            margin: 0 auto 1.25rem;
         }
 
-        .edu-item p {
-            margin: 0.2rem 0 0 0;
-            color: #666;
-            font-size: 0.95rem;
-        }
-
-        /* 页脚 */
         footer {
             margin-top: 3rem;
             text-align: center;
             font-size: 0.85rem;
-            color: #888;
+            color: #666;
             padding-top: 1rem;
             border-top: 1px solid #ddd;
         }
 
         /* 移动端适配 */
+        @media (prefers-reduced-motion: reduce) {
+            .pub-item,
+            .pub-links a {
+                transition: none;
+            }
+        }
+
         @media (max-width: 600px) {
+            body {
+                padding: 1rem;
+            }
+
             header {
                 flex-direction: column-reverse;
                 text-align: center;
@@ -237,19 +271,29 @@
                 max-width: 100%;
             }
 
-            .profile-img {
-                margin-bottom: 1.5rem;
+            .links {
+                justify-content: center;
+            }
+
+            .news-list li {
+                grid-template-columns: 1fr;
+                gap: 0.1rem;
             }
 
             .pub-item {
                 flex-direction: column;
+                gap: 1rem;
             }
 
             .pub-img {
                 width: 100%;
                 height: auto;
-                aspect-ratio: 16/9;
-                margin-bottom: 1rem;
+                aspect-ratio: 16 / 9;
+                margin-right: 0;
+            }
+
+            .pub-links a {
+                padding: 0.55rem 0.7rem;
             }
         }
     </style>
@@ -262,10 +306,10 @@
             <h1>Hongfei (Faye) Zhang</h1>
             <p>Hi👋! I am currently a Research Assistant in HKUST, fortunately advised by Prof. <a href="https://www.yingcong.me/">Ying-Cong Chen</a>. I am honored to work with Prof. <a href="https://disi.unitn.it/~sebe/">Nicu Sebe</a>, Prof. <a href="https://faculty.ucmerced.edu/mhyang/">Ming-Hsuan Yang</a> and Dr. <a href="https://sunshineatnoon.github.io/">Xueting Li</a>.</p>
 
-            <p>My research interests lie broadly in <strong>Computer Vision</strong> and <strong>Machine Learning</strong>. Recently I focus on generative models and 3D understanding. (I love geometry!) I also have long-standing interests in fundamental topics such as representation learning, efficiency, and optimization.</p>
+            <p>My current research focuses on generative models and 3D understanding, particularly how generative priors can support geometric perception. I also have long-standing interests in representation learning, efficiency, and optimization.</p>
             <!-- <p><s>I am looking for talented students to collaborate with. If you are interested in my research, or simply want to chat, please <a href="mailto:fayehongfeizhang@gmail.com">draft an email</a>.</s></p> -->
-            <p>I am a huge fan of <a href="rock.html">these rock bands</a>.</p>
-            <p class="contact-note">Interested in research or navigating academic life? Feel free to reach out! I'm especially happy to connect with students, especially those from underrepresented backgrounds.</p>
+            <p>I love <a href="rock.html">rock music</a>.</p>
+            <p class="contact-note">Interested in research or navigating academic life? Feel free to reach out! I’m happy to connect with students, especially those from underrepresented backgrounds.</p>
             <!-- <a href="assets/cv.pdf">[CV]</a> /  -->
             <div class="links">
                 <a href="mailto:fayehongfeizhang@gmail.com">[Email]</a>
@@ -275,198 +319,256 @@
                 <a href="assets/wechat_qr.png">[Wechat]</a>
             </div>
         </div>
-        <img src="assets/selfie.jpg" alt="Profile Photo" class="profile-img">
+        <img src="assets/selfie.jpg" alt="Portrait of Hongfei (Faye) Zhang" class="profile-img" width="160" height="160">
     </header>
 
-    <section>
-        <h2>News</h2>
-        <div class="news-box">
-            <ul class="news-list">
-                <li><span class="news-date"><span class="month">Mar.</span> 2026</span> <b>DVD</b> is out! Check our <a href="https://dvd-project.github.io/">Project Page</a>!</li>
-                <li><span class="news-date"><span class="month">Nov.</span> 2025</span> <b>DualCamCtrl</b> is out! Check our <a href="https://soyouthinkyoucantell.github.io/dualcamctrl-page/">Project Page</a>!</li>
-                <li><span class="news-date"><span class="month">Jul.</span> 2025</span> Joined HKUST as a research assistant!</li>
-            </ul>
-        </div>
-    </section>
-
-    <section>
-        <h2>Publications</h2>
-        <p><small>* indicates equal contribution. † indicates supervision.</small></p>
-
-        <div class="pub-item">
-            <!-- <img src="https://via.placeholder.com/160x100" alt="Paper Teaser" class="pub-img"> -->
-            <video class="pub-img" autoplay loop muted playsinline>
-                <source src="assets/dvd.mp4" type="video/mp4">
-            </video>
-            <div class="pub-info">
-                <h3>DVD: Deterministic Video Depth Estimation with Generative Priors</h3>
-                <p class="pub-authors">
-                    <strong>Hongfei Zhang<sup>*</sup></strong>,
-                    <a href="https://haroldchen19.github.io/" target="_blank" class="author-link">Harold H. Chen<sup>*</sup></a>,
-                    <a href="https://chenfei-liao.github.io/" target="_blank" class="author-link">Chenfei Liao<sup>*</sup></a>,
-                    <a href="https://jingheya.github.io/" target="_blank" class="author-link">Jing He<sup>*</sup></a>,
-                    <a href="https://scholar.google.com/citations?hl=en&user=BbZ0mwoAAAAJ" target="_blank" class="author-link">Zixin Zhang<sup></sup></a>,
-                    <a href="https://haodong2000.github.io/" target="_blank" class="author-link">Haodong Li<sup></sup></a>,
-                    <a href="https://scholar.google.com/citations?user=rlKejNUAAAAJ&hl=en" target="_blank" class="author-link">Yihao Liang<sup></sup></a>,
-                    <a href="https://khao123.github.io/" target="_blank" class="author-link">Kanghao Chen<sup></sup></a>,
-                    <a href="https://amazingren.github.io/" target="_blank" class="author-link">Bin Ren<sup></sup></a>,
-                    <a href="https://zhengxujosh.github.io/" target="_blank" class="author-link">Xu Zheng<sup></sup></a>,
-                    <a href="https://andysonys.github.io/" target="_blank" class="author-link">Shuai Yang<sup></sup></a>,
-                    <a href="https://redrock303.github.io/" target="_blank" class="author-link">Kun Zhou<sup></sup></a>,
-                    <a href="https://scholar.google.com/citations?user=M6YfuCTSaKsC&hl=en" target="_blank" class="author-link">Yinchuan Li<sup></sup></a>,
-                    <a href="https://disi.unitn.it/~sebe/" target="_blank" class="author-link">Nicu Sebe<sup></sup></a>,
-                    <a href="https://www.yingcong.me/" target="_blank" class="author-link">Ying-Cong Chen<sup>†</sup></a>
-                </p>
-                <p class="pub-venue">ICML 2026 FoGen Workshop (<span style="color: red;">Spotlight</span>)</p>
-                <div class="pub-links">
-                    <a href="https://arxiv.org/pdf/2603.12250">PDF</a>
-                    <a href="https://arxiv.org/abs/2603.12250">arXiv</a>
-                    <a href="https://github.com/EnVision-Research/DVD">Code</a>
-                    <a href="https://dvd-project.github.io/">Project Page</a>
-                    <!-- <a href="#">Video</a> -->
-                </div>
+    <main>
+        <section>
+            <h2>News</h2>
+            <div class="news-box">
+                <ul class="news-list" role="list">
+                    <li>
+                        <span class="news-date"><span class="month">Sep.</span> 2026</span>
+                        <span><a href="#flashdrive">FlashDrive</a> was accepted to CoRL 2026.</span>
+                    </li>
+                    <li>
+                        <span class="news-date"><span class="month">Jun.</span> 2026</span>
+                        <span><a href="#dualcamctrl">DualCamCtrl</a>, <a href="#pap">Panoramic Affordance Prediction</a>, and <a href="#a4-agent">A4-Agent</a> were accepted to ECCV 2026.</span>
+                    </li>
+                    <li>
+                        <span class="news-date"><span class="month">Jun.</span> 2026</span>
+                        <span><a href="#dvd">DVD</a> was selected for a Spotlight at the ICML 2026 FoGen Workshop.</span>
+                    </li>
+                </ul>
+                <details class="news-archive">
+                    <summary>Earlier news</summary>
+                    <ul class="news-list" role="list">
+                        <li>
+                            <time class="news-date" datetime="2026-03">Mar. 2026</time>
+                            <span><a href="https://dvd-project.github.io/">DVD</a> is out!</span>
+                        </li>
+                        <li>
+                            <time class="news-date" datetime="2025-11">Nov. 2025</time>
+                            <span><a href="https://soyouthinkyoucantell.github.io/dualcamctrl-page/">DualCamCtrl</a> is out!</span>
+                        </li>
+                        <li>
+                            <time class="news-date" datetime="2025-07">Jul. 2025</time>
+                            <span>Joined HKUST as a research assistant!</span>
+                        </li>
+                    </ul>
+                </details>
             </div>
-        </div>
+        </section>
 
-        <div class="pub-item">
-            <!-- <img src="https://via.placeholder.com/160x100" alt="Paper Teaser" class="pub-img"> -->
-            <video class="pub-img" autoplay loop muted playsinline>
-                <source src="assets/dualcamctrl.mp4" type="video/mp4">
-            </video>
-            <div class="pub-info">
-                <h3>DualCamCtrl: Dual-Branch Diffusion Model for Geometry-Aware Camera-Controlled Video Generation</h3>
-                <p class="pub-authors">
-                    <strong>Hongfei Zhang<sup>*</sup></strong>,
-                    <a href="https://khao123.github.io/" target="_blank" class="author-link">Kanghao Chen<sup>*</sup></a>,
-                    <a href="https://scholar.google.com/citations?hl=en&user=BbZ0mwoAAAAJ" target="_blank" class="author-link">Zixin Zhang<sup></sup></a>,
-                    <a href="https://haroldchen19.github.io/" target="_blank" class="author-link">Harold H. Chen<sup></sup></a>,
-                    <a href="https://qc-ly.github.io/" target="_blank" class="author-link">Yuanhuiyi Lyu<sup></sup></a>,
-                    <a href="#" target="_blank" class="author-link">Yuqi Zhang<sup></sup></a>,
-                    <a href="https://andysonys.github.io/" target="_blank" class="author-link">Shuai Yang<sup></sup></a>,
-                    <a href="https://redrock303.github.io/" target="_blank" class="author-link">Kun Zhou<sup></sup></a>,
-                    <a href="https://www.yingcong.me/" target="_blank" class="author-link">Ying-Cong Chen<sup>†</sup></a>
-                </p>
-                <p class="pub-venue">ECCV 2026</p>
-                <div class="pub-links">
-                    <a href="https://arxiv.org/pdf/2511.23127">PDF</a>
-                    <a href="https://arxiv.org/abs/2511.23127">arXiv</a>
-                    <a href="https://github.com/EnVision-Research/DualCamCtrl">Code</a>
-                    <a href="https://soyouthinkyoucantell.github.io/dualcamctrl-page/">Project Page</a>
+        <section>
+            <h2>Publications</h2>
+            <p><small>* indicates equal contribution. † indicates supervision.</small></p>
+
+            <article class="pub-item" id="dvd">
+                <video class="pub-img" loop muted playsinline preload="none"
+                    poster="assets/dvd-poster.webp" width="160" height="100" aria-label="DVD demo">
+                    <source src="assets/dvd.mp4" type="video/mp4">
+                    <a href="assets/dvd.mp4">Download the DVD demo video</a>.
+                </video>
+                <div class="pub-info">
+                    <h3>DVD: Deterministic Video Depth Estimation with Generative Priors</h3>
+                    <p class="pub-authors">
+                        <strong>Hongfei Zhang<sup>*</sup></strong>,
+                        <a href="https://haroldchen19.github.io/" target="_blank" rel="noopener">Harold H. Chen<sup>*</sup></a>,
+                        <a href="https://chenfei-liao.github.io/" target="_blank" rel="noopener">Chenfei Liao<sup>*</sup></a>,
+                        <a href="https://jingheya.github.io/" target="_blank" rel="noopener">Jing He<sup>*</sup></a>,
+                        <a href="https://scholar.google.com/citations?hl=en&user=BbZ0mwoAAAAJ" target="_blank" rel="noopener">Zixin Zhang</a>,
+                        <a href="https://haodong2000.github.io/" target="_blank" rel="noopener">Haodong Li</a>,
+                        <a href="https://scholar.google.com/citations?user=rlKejNUAAAAJ&hl=en" target="_blank" rel="noopener">Yihao Liang</a>,
+                        <a href="https://khao123.github.io/" target="_blank" rel="noopener">Kanghao Chen</a>,
+                        <a href="https://amazingren.github.io/" target="_blank" rel="noopener">Bin Ren</a>,
+                        <a href="https://zhengxujosh.github.io/" target="_blank" rel="noopener">Xu Zheng</a>,
+                        <a href="https://andysonys.github.io/" target="_blank" rel="noopener">Shuai Yang</a>,
+                        <a href="https://redrock303.github.io/" target="_blank" rel="noopener">Kun Zhou</a>,
+                        <a href="https://scholar.google.com/citations?user=M6YfuCTSaKsC&hl=en" target="_blank" rel="noopener">Yinchuan Li</a>,
+                        <a href="https://disi.unitn.it/~sebe/" target="_blank" rel="noopener">Nicu Sebe</a>,
+                        <a href="https://www.yingcong.me/" target="_blank" rel="noopener">Ying-Cong Chen<sup>†</sup></a>
+                    </p>
+                    <p class="pub-venue">ICML 2026 FoGen Workshop (Spotlight)</p>
+                    <div class="pub-links">
+                        <a href="https://arxiv.org/pdf/2603.12250">PDF</a>
+                        <a href="https://arxiv.org/abs/2603.12250">arXiv</a>
+                        <a href="https://github.com/EnVision-Research/DVD">Code</a>
+                        <a href="https://dvd-project.github.io/">Project Page</a>
+                    </div>
                 </div>
-            </div>
-        </div>
+            </article>
 
-        <div class="pub-item">
-            <!-- <img src="https://via.placeholder.com/160x100" alt="Paper Teaser" class="pub-img"> -->
-            <video class="pub-img" autoplay loop muted playsinline>
-                <source src="assets/FlashDrive.mp4" type="video/mp4">
-            </video>
-            <div class="pub-info">
-                <h3>FlashDrive: Flash Vision-Language-Action Inference for Autonomous Driving</h3>
-                <p class="pub-authors">
-                    <a href="https://lizekai-richard.github.io/" target="_blank" class="author-link">Zekai Li<sup>*</sup></a>,
-                    <a href="https://yihao-liang.github.io/" target="_blank" class="author-link">Yihao Liang<sup>*</sup></a>,
-                    <strong>Hongfei Zhang</strong>,
-                    <a href="https://jianchen.me/" target="_blank" class="author-link">Jian Chen<sup></sup></a>,
-                    <a href="https://yeshe.ng/" target="_blank" class="author-link">Yesheng Liang<sup></sup></a>,
-                    <a href="https://zhijianliu.com/" target="_blank" class="author-link">Zhijian Liu<sup>†</sup></a>
-                </p>
-                <p class="pub-venue">CoRL 2026</p>
-                <div class="pub-links">
-                    <a href="https://arxiv.org/pdf/2608.12932">PDF</a>
-                    <a href="https://arxiv.org/abs/2608.12932">arXiv</a>
-                    <a href="https://github.com/z-lab/flashdrive.git">Code</a>
-                    <a href="https://z-lab.ai/projects/flashdrive/">Project Page</a>
+            <article class="pub-item" id="dualcamctrl">
+                <video class="pub-img" loop muted playsinline preload="none"
+                    poster="assets/dualcamctrl-poster.webp" width="160" height="100" aria-label="DualCamCtrl demo">
+                    <source src="assets/dualcamctrl.mp4" type="video/mp4">
+                    <a href="assets/dualcamctrl.mp4">Download the DualCamCtrl demo video</a>.
+                </video>
+                <div class="pub-info">
+                    <h3>DualCamCtrl: Dual-Branch Diffusion Model for Geometry-Aware Camera-Controlled Video Generation</h3>
+                    <p class="pub-authors">
+                        <strong>Hongfei Zhang<sup>*</sup></strong>,
+                        <a href="https://khao123.github.io/" target="_blank" rel="noopener">Kanghao Chen<sup>*</sup></a>,
+                        <a href="https://scholar.google.com/citations?hl=en&user=BbZ0mwoAAAAJ" target="_blank" rel="noopener">Zixin Zhang</a>,
+                        <a href="https://haroldchen19.github.io/" target="_blank" rel="noopener">Harold H. Chen</a>,
+                        <a href="https://qc-ly.github.io/" target="_blank" rel="noopener">Yuanhuiyi Lyu</a>,
+                        Yuqi Zhang,
+                        <a href="https://andysonys.github.io/" target="_blank" rel="noopener">Shuai Yang</a>,
+                        <a href="https://redrock303.github.io/" target="_blank" rel="noopener">Kun Zhou</a>,
+                        <a href="https://www.yingcong.me/" target="_blank" rel="noopener">Ying-Cong Chen<sup>†</sup></a>
+                    </p>
+                    <p class="pub-venue">ECCV 2026</p>
+                    <div class="pub-links">
+                        <a href="https://arxiv.org/pdf/2511.23127">PDF</a>
+                        <a href="https://arxiv.org/abs/2511.23127">arXiv</a>
+                        <a href="https://github.com/EnVision-Research/DualCamCtrl">Code</a>
+                        <a href="https://soyouthinkyoucantell.github.io/dualcamctrl-page/">Project Page</a>
+                    </div>
                 </div>
-            </div>
-        </div>
+            </article>
 
-        <div class="pub-item">
-            <!-- <img src="https://via.placeholder.com/160x100" alt="Paper Teaser" class="pub-img"> -->
-            <video class="pub-img" autoplay loop muted playsinline>
-                <source src="assets/pap.mp4" type="video/mp4">
-            </video>
-            <div class="pub-info">
-                <h3>Panoramic Affordance Prediction</h3>
-                <p class="pub-authors">
-                    <a href="https://scholar.google.com/citations?hl=en&user=BbZ0mwoAAAAJ" target="_blank" class="author-link">Zixin Zhang<sup>*</sup></a>,
-                    <a href="https://chenfei-liao.github.io/" target="_blank" class="author-link">Chenfei Liao<sup>*</sup></a>,
-                    <strong>Hongfei Zhang</strong>,
-                    <a href="https://haroldchen19.github.io/" target="_blank" class="author-link">Harold H. Chen<sup></sup></a>,
-                    <a href="https://khao123.github.io/" target="_blank" class="author-link">Kanghao Chen<sup></sup></a>,
-                    <a href="https://scholar.google.com/citations?user=N-aPFvEAAAAJ&hl=zh-CN" target="_blank" class="author-link">Zichen Wen<sup></sup></a>,
-                    <a href="https://scholar.google.com/citations?user=efdm760AAAAJ&hl=zh-CN" target="_blank" class="author-link">Litao Guo<sup></sup></a>,
-                    <a href="https://amazingren.github.io/" target="_blank" class="author-link">Bin Ren<sup></sup></a>,
-                    <a href="https://scholar.google.com/citations?user=M6YfuCTSaKsC&hl=en" target="_blank" class="author-link">Yinchuan Li<sup></sup></a>,
-                    <a href="https://xuminghu.github.io/" target="_blank" class="author-link">Xuming Hu<sup></sup></a>,
-                    <a href="https://disi.unitn.it/~sebe/" target="_blank" class="author-link">Nicu Sebe<sup></sup></a>,
-                    <a href="https://www.yingcong.me/" target="_blank" class="author-link">Ying-Cong Chen<sup>†</sup></a>
-                </p>
-                <p class="pub-venue">ECCV 2026</p>
-                <div class="pub-links">
-                    <a href="https://arxiv.org/pdf/2603.15558">PDF</a>
-                    <a href="https://arxiv.org/abs/2603.15558">arXiv</a>
-                    <a href="https://github.com/EnVision-Research/PAP">Code</a>
-                    <a href="https://zixinzhang02.github.io/Panoramic-Affordance-Prediction/">Project Page</a>
+            <article class="pub-item" id="flashdrive">
+                <video class="pub-img" loop muted playsinline preload="none"
+                    poster="assets/FlashDrive-poster.webp" width="160" height="100" aria-label="FlashDrive demo">
+                    <source src="assets/FlashDrive.mp4" type="video/mp4">
+                    <a href="assets/FlashDrive.mp4">Download the FlashDrive demo video</a>.
+                </video>
+                <div class="pub-info">
+                    <h3>FlashDrive: Flash Vision-Language-Action Inference for Autonomous Driving</h3>
+                    <p class="pub-authors">
+                        <a href="https://lizekai-richard.github.io/" target="_blank" rel="noopener">Zekai Li<sup>*</sup></a>,
+                        <a href="https://yihao-liang.github.io/" target="_blank" rel="noopener">Yihao Liang<sup>*</sup></a>,
+                        <strong>Hongfei Zhang</strong>,
+                        <a href="https://jianchen.me/" target="_blank" rel="noopener">Jian Chen</a>,
+                        <a href="https://yeshe.ng/" target="_blank" rel="noopener">Yesheng Liang</a>,
+                        <a href="https://zhijianliu.com/" target="_blank" rel="noopener">Zhijian Liu<sup>†</sup></a>
+                    </p>
+                    <p class="pub-venue">CoRL 2026</p>
+                    <div class="pub-links">
+                        <a href="https://arxiv.org/pdf/2608.12932">PDF</a>
+                        <a href="https://arxiv.org/abs/2608.12932">arXiv</a>
+                        <a href="https://github.com/z-lab/flashdrive.git">Code</a>
+                        <a href="https://z-lab.ai/projects/flashdrive/">Project Page</a>
+                    </div>
                 </div>
-            </div>
-        </div>
+            </article>
 
-        <div class="pub-item">
-            <img src="assets/a4agent.svg" alt="A4-Agent teaser" class="pub-img" style="object-fit: contain; background-color: #fff;">
-            <div class="pub-info">
-                <h3>A4-Agent: An Agentic Framework for Zero-Shot Affordance Reasoning</h3>
-                <p class="pub-authors">
-                    <a href="https://scholar.google.com/citations?hl=en&user=BbZ0mwoAAAAJ" target="_blank" class="author-link">Zixin Zhang<sup>*</sup></a>,
-                    <a href="https://khao123.github.io/" target="_blank" class="author-link">Kanghao Chen<sup>*</sup></a>,
-                    <a href="https://scholar.google.com/citations?user=OeVwcDcAAAAJ&hl=zh-CN" target="_blank" class="author-link">Hanqing Wang<sup>*</sup></a>,
-                    <strong>Hongfei Zhang</strong>,
-                    <a href="https://haroldchen19.github.io/" target="_blank" class="author-link">Harold H. Chen<sup></sup></a>,
-                    <a href="https://chenfei-liao.github.io/" target="_blank" class="author-link">Chenfei Liao<sup></sup></a>,
-                    <a href="https://scholar.google.com/citations?user=efdm760AAAAJ&hl=zh-CN" target="_blank" class="author-link">Litao Guo<sup></sup></a>,
-                    <a href="https://www.yingcong.me/" target="_blank" class="author-link">Ying-Cong Chen<sup>†</sup></a>
-                </p>
-                <p class="pub-venue">ECCV 2026</p>
-                <div class="pub-links">
-                    <a href="https://arxiv.org/pdf/2603.15558">PDF</a>
-                    <a href="https://arxiv.org/abs/2603.15558">arXiv</a>
-                    <a href="https://github.com/EnVision-Research/PAP">Code</a>
-                    <a href="https://zixinzhang02.github.io/Panoramic-Affordance-Prediction/">Project Page</a>
+            <article class="pub-item" id="pap">
+                <video class="pub-img" loop muted playsinline preload="none"
+                    poster="assets/pap-poster.webp" width="160" height="100" aria-label="Panoramic Affordance Prediction demo">
+                    <source src="assets/pap.mp4" type="video/mp4">
+                    <a href="assets/pap.mp4">Download the Panoramic Affordance Prediction demo video</a>.
+                </video>
+                <div class="pub-info">
+                    <h3>Panoramic Affordance Prediction</h3>
+                    <p class="pub-authors">
+                        <a href="https://scholar.google.com/citations?hl=en&user=BbZ0mwoAAAAJ" target="_blank" rel="noopener">Zixin Zhang<sup>*</sup></a>,
+                        <a href="https://chenfei-liao.github.io/" target="_blank" rel="noopener">Chenfei Liao<sup>*</sup></a>,
+                        <strong>Hongfei Zhang</strong>,
+                        <a href="https://haroldchen19.github.io/" target="_blank" rel="noopener">Harold H. Chen</a>,
+                        <a href="https://khao123.github.io/" target="_blank" rel="noopener">Kanghao Chen</a>,
+                        <a href="https://scholar.google.com/citations?user=N-aPFvEAAAAJ&hl=zh-CN" target="_blank" rel="noopener">Zichen Wen</a>,
+                        <a href="https://scholar.google.com/citations?user=efdm760AAAAJ&hl=zh-CN" target="_blank" rel="noopener">Litao Guo</a>,
+                        <a href="https://amazingren.github.io/" target="_blank" rel="noopener">Bin Ren</a>,
+                        <a href="https://scholar.google.com/citations?user=M6YfuCTSaKsC&hl=en" target="_blank" rel="noopener">Yinchuan Li</a>,
+                        <a href="https://xuminghu.github.io/" target="_blank" rel="noopener">Xuming Hu</a>,
+                        <a href="https://disi.unitn.it/~sebe/" target="_blank" rel="noopener">Nicu Sebe</a>,
+                        <a href="https://www.yingcong.me/" target="_blank" rel="noopener">Ying-Cong Chen<sup>†</sup></a>
+                    </p>
+                    <p class="pub-venue">ECCV 2026</p>
+                    <div class="pub-links">
+                        <a href="https://arxiv.org/pdf/2603.15558">PDF</a>
+                        <a href="https://arxiv.org/abs/2603.15558">arXiv</a>
+                        <a href="https://github.com/EnVision-Research/PAP">Code</a>
+                        <a href="https://zixinzhang02.github.io/Panoramic-Affordance-Prediction/">Project Page</a>
+                    </div>
                 </div>
-            </div>
-        </div>
-    </section>
+            </article>
 
-    <section>
-        <h2>Miscellaneous</h2>
-        <div class="misc-item" style="line-height: 1.6;">
-            <p>
-                <b>Fun Fact:</b> I actually started my research journey quite late, after finishing my Master's degree
-                in 2025. As a result, my "senior" labmates are often much younger than I am! It's a really fun dynamic
-                that definitely keeps me humble.
-            </p>
-            <!-- <p>
-                <b>10,000-Hour Rule:</b> I am a massive video game enthusiast. If you combine my playtime across
-                <em>Overwatch</em>, <em>Dota</em>, and <em>Hearthstone</em>, I have logged well over 15,000 hours. (If
-                only I had spent all that time on my research... let's not go there!)
-            </p> -->
-            <!-- <p>
-                <b>Off the Clock:</b> When I'm not wrestling with code or papers, you can usually find me behind a
-                camera lens, watching movies, or digging for hidden gems in the indie music scene.
-            </p> -->
-            <p>
-                🙏 <b>Acknowledgments:</b> Research is never a solo journey. I am deeply grateful to <a href="acknowledgments.html" style="color: #0366d6; text-decoration: none;">the bunch of people who taught me everything I know</a>.
-            </p>
-        </div>
-    </section>
+            <article class="pub-item" id="a4-agent">
+                <img src="assets/a4agent.svg" alt="A4-Agent teaser" class="pub-img" width="160" height="100" loading="lazy">
+                <div class="pub-info">
+                    <h3>A4-Agent: An Agentic Framework for Zero-Shot Affordance Reasoning</h3>
+                    <p class="pub-authors">
+                        <a href="https://scholar.google.com/citations?hl=en&user=BbZ0mwoAAAAJ" target="_blank" rel="noopener">Zixin Zhang<sup>*</sup></a>,
+                        <a href="https://khao123.github.io/" target="_blank" rel="noopener">Kanghao Chen<sup>*</sup></a>,
+                        <a href="https://scholar.google.com/citations?user=OeVwcDcAAAAJ&hl=zh-CN" target="_blank" rel="noopener">Hanqing Wang<sup>*</sup></a>,
+                        <strong>Hongfei Zhang</strong>,
+                        <a href="https://haroldchen19.github.io/" target="_blank" rel="noopener">Harold H. Chen</a>,
+                        <a href="https://chenfei-liao.github.io/" target="_blank" rel="noopener">Chenfei Liao</a>,
+                        <a href="https://scholar.google.com/citations?user=efdm760AAAAJ&hl=zh-CN" target="_blank" rel="noopener">Litao Guo</a>,
+                        <a href="https://www.yingcong.me/" target="_blank" rel="noopener">Ying-Cong Chen<sup>†</sup></a>
+                    </p>
+                    <p class="pub-venue">ECCV 2026</p>
+                    <div class="pub-links">
+                        <a href="https://arxiv.org/pdf/2512.14442">PDF</a>
+                        <a href="https://arxiv.org/abs/2512.14442">arXiv</a>
+                        <a href="https://github.com/EnVision-Research/A4-Agent">Code</a>
+                        <a href="https://zixinzhang02.github.io/A4-Agent-page/">Project Page</a>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section>
+            <h2>Miscellaneous</h2>
+            <div class="misc-item">
+                <p>
+                    <b>Fun Fact:</b> I actually started my research journey quite late, after finishing my Master's degree
+                    in 2025. As a result, my "senior" labmates are often much younger than I am! It's a really fun dynamic
+                    that definitely keeps me humble.
+                </p>
+                <!-- <p>
+                    <b>10,000-Hour Rule:</b> I am a massive video game enthusiast. If you combine my playtime across
+                    <em>Overwatch</em>, <em>Dota</em>, and <em>Hearthstone</em>, I have logged well over 15,000 hours. (If
+                    only I had spent all that time on my research... let's not go there!)
+                </p> -->
+                <!-- <p>
+                    <b>Off the Clock:</b> When I'm not wrestling with code or papers, you can usually find me behind a
+                    camera lens, watching movies, or digging for hidden gems in the indie music scene.
+                </p> -->
+                <p>
+                    🙏 <b>Acknowledgments:</b> Research is never a solo journey. I am deeply grateful to <a href="acknowledgments.html">the bunch of people who taught me everything I know</a>.
+                </p>
+            </div>
+        </section>
+    </main>
 
     <footer>
-        <div style="max-width: 250px; margin: 0 auto 20px auto;">
-            <script type="text/javascript" id="mapmyvisitors" src="//mapmyvisitors.com/map.js?d=yFtjqAqXTt7iZ3kRLo9PfqtGIvd1uA5rJ2jnjnK44OI&cl=ffffff&w=a"></script>
+        <div class="visitor-map">
+            <script id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=yFtjqAqXTt7iZ3kRLo9PfqtGIvd1uA5rJ2jnjnK44OI&cl=ffffff&w=a"></script>
         </div>
-        <p>&copy; 2026 Hongfei (Faye) Zhang. Created: April 2026. Last updated: April 2026. Design by Claude and Gemini.</p>
+        <p>&copy; 2026 Hongfei (Faye) Zhang. Created: April 2026. Design by Claude and Gemini.</p>
     </footer>
 
+    <script>
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const previewVideos = document.querySelectorAll('video.pub-img');
+        const previewObserver = new IntersectionObserver((entries) => {
+            for (const { target: video, isIntersecting } of entries) {
+                if (isIntersecting && !reducedMotion.matches) {
+                    video.play().catch(() => {});
+                } else {
+                    video.pause();
+                }
+            }
+        });
+
+        function updateVideoPreviews() {
+            for (const video of previewVideos) {
+                previewObserver.unobserve(video);
+                if (reducedMotion.matches) {
+                    video.pause();
+                } else {
+                    previewObserver.observe(video);
+                }
+            }
+        }
+
+        reducedMotion.addEventListener('change', updateVideoPreviews);
+        updateVideoPreviews();
+    </script>
 </body>
 
 </html>
