@@ -17,6 +17,11 @@
     <link rel="icon" href="assets/page_icon.png" type="image/png">
 
     <style>
+        :root {
+            --accent: #175b96;
+            --rule: #dce3ea;
+        }
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             line-height: 1.6;
@@ -28,16 +33,16 @@
         }
 
         a {
-            color: #1a0dab;
+            color: var(--accent);
             text-decoration: none;
         }
 
         a:hover {
-            color: #123d8d;
+            color: #0a355f;
         }
 
         :focus-visible {
-            outline: 2px solid #1a0dab;
+            outline: 2px solid var(--accent);
             outline-offset: 3px;
         }
 
@@ -47,18 +52,20 @@
             align-items: center;
             justify-content: space-between;
             gap: 1.5rem;
-            margin-bottom: 2.5rem;
-            border-bottom: 1px solid #ddd;
-            padding-bottom: 2rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--rule);
+            padding-bottom: 1.5rem;
         }
 
         .bio {
-            max-width: 70%;
+            max-width: 75%;
         }
 
         .bio h1 {
             margin: 0 0 0.5rem 0;
-            font-size: 2.2rem;
+            font-size: clamp(1.8rem, 5vw, 2.2rem);
+            letter-spacing: -0.025em;
+            line-height: 1.25;
             color: #222;
         }
 
@@ -69,12 +76,8 @@
 
         .bio p.contact-note {
             margin: 0.75rem 0;
-            padding: 0.6rem 0.8rem;
-            font-size: 0.85rem;
-            line-height: 1.5;
-            color: #555;
-            background-color: #eee;
-            border-radius: 6px;
+            font-size: 0.93rem;
+            color: #526174;
         }
 
         .links,
@@ -89,12 +92,14 @@
             font-weight: 500;
         }
 
-        .links a {
-            color: #333;
+        .research-goal {
+            margin: 0;
+            line-height: 1.7;
         }
 
-        .links a:hover {
-            color: #1a0dab;
+        .research-goal strong {
+            color: var(--accent);
+            margin-right: 0.25rem;
         }
 
         .profile-img {
@@ -110,20 +115,13 @@
         h2 {
             font-size: 1.5rem;
             color: #222;
-            border-bottom: 2px solid #ddd;
+            border-bottom: 1px solid var(--rule);
             padding-bottom: 0.3rem;
             margin-top: 2rem;
             margin-bottom: 1rem;
         }
 
         /* 新闻板块 */
-        .news-box {
-            border: 1px solid #eee;
-            padding: 1rem;
-            background-color: #fff;
-            border-radius: 6px;
-        }
-
         .news-list {
             list-style: none;
             margin: 0;
@@ -152,6 +150,7 @@
 
         .news-archive summary {
             cursor: pointer;
+            color: var(--accent);
         }
 
         .news-archive .news-list {
@@ -219,15 +218,15 @@
             display: inline-block;
             padding: 0.3rem 0.65rem;
             font-size: 0.85rem;
-            color: #0066cc;
-            border: 1px solid #0066cc;
+            color: var(--accent);
+            border: 1px solid var(--accent);
             border-radius: 4px;
             text-decoration: none;
             transition: background-color 0.2s, color 0.2s;
         }
 
         .pub-links a:hover {
-            background-color: #0066cc;
+            background-color: var(--accent);
             color: #fff;
         }
 
@@ -264,11 +263,20 @@
 
             header {
                 flex-direction: column-reverse;
-                text-align: center;
+                gap: 1rem;
             }
 
             .bio {
                 max-width: 100%;
+            }
+
+            .bio h1 {
+                text-align: center;
+            }
+
+            .profile-img {
+                width: 128px;
+                height: 128px;
             }
 
             .links {
@@ -304,26 +312,28 @@
     <header>
         <div class="bio">
             <h1>Hongfei (Faye) Zhang</h1>
-            <p>Hi 👋! I am currently a Research Assistant at HKUST, advised by Prof. <a href="https://www.yingcong.me/">Ying-Cong Chen</a>. I am also fortunate to work with Prof. <a href="https://disi.unitn.it/~sebe/">Nicu Sebe</a>, Prof. <a href="https://faculty.ucmerced.edu/mhyang/">Ming-Hsuan Yang</a>, and Dr. <a href="https://sunshineatnoon.github.io/">Xueting Li</a>. Before joining HKUST, I earned an M.Sc. in Data Science and Machine Learning from the National University of Singapore (NUS).</p>
+            <p>Hi 👋! I am currently a Research Assistant at HKUST, advised by Prof. <a href="https://www.yingcong.me/">Ying-Cong Chen</a>. My research interests lie in <strong>computer vision</strong> and <strong>machine learning</strong>, particularly video generation and 3D perception.</p>
 
+            <p>I am also fortunate to work with Prof. <a href="https://disi.unitn.it/~sebe/">Nicu Sebe</a>, Prof. <a href="https://faculty.ucmerced.edu/mhyang/">Ming-Hsuan Yang</a>, and Dr. <a href="https://sunshineatnoon.github.io/">Xueting Li</a>. Before joining HKUST, I earned an M.Sc. in Data Science and Machine Learning from the National University of Singapore (NUS).</p>
 
-            <p>My research focuses on the interplay between generative models and 3D perception: how generative priors can support geometric understanding, and how grounded perception can make generation more controllable, consistent, and responsive to new observations. Ultimately, I hope to develop revisable world representations that connect perception and generation, enabling intelligent systems to understand, predict, and interact with the physical world.</p>
             <!-- <p><s>I am looking for talented students to collaborate with. If you are interested in my research, or simply want to chat, please <a href="mailto:fayehongfeizhang@gmail.com">draft an email</a>.</s></p> -->
             <p>I love <a href="rock.html">rock music</a>.</p>
             <p class="contact-note">Feel free to reach out if you’d like to chat about research or share experiences navigating academia. I’m especially happy to connect with students from underrepresented backgrounds.</p>
             <!-- <a href="assets/cv.pdf">[CV]</a> /  -->
             <div class="links">
-                <a href="mailto:fayehongfeizhang@gmail.com">[Email]</a>
-                <a href="https://scholar.google.com/citations?user=pA-Vk0UAAAAJ&hl=en">[Google Scholar]</a>
-                <a href="https://github.com/soyouthinkyoucantell">[GitHub]</a>
-                <a href="https://x.com/hongfeizhang0xF">[Twitter]</a>
-                <a href="assets/wechat_qr.png">[Wechat]</a>
+                <a href="mailto:fayehongfeizhang@gmail.com">Email</a>
+                <a href="https://scholar.google.com/citations?user=pA-Vk0UAAAAJ&hl=en">Google Scholar</a>
+                <a href="https://github.com/soyouthinkyoucantell">GitHub</a>
+                <a href="https://x.com/hongfeizhang0xF">Twitter</a>
+                <a href="assets/wechat_qr.png">WeChat</a>
             </div>
         </div>
         <img src="assets/selfie.jpg" alt="Portrait of Hongfei (Faye) Zhang" class="profile-img" width="160" height="160">
     </header>
 
     <main>
+        <p class="research-goal"><strong>Research Goal.</strong> I study how video generation and 3D perception can improve each other. I use generative models to estimate depth from video and, in turn, use depth to control camera motion in generated videos. Ultimately, I want to build systems that can predict the consequences of their actions and revise those predictions as they interact with the physical world.</p>
+
         <section>
             <h2>News</h2>
             <div class="news-box">
